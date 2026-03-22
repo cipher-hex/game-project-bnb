@@ -1,45 +1,46 @@
 import { ethers } from "ethers";
 
 /**
- * Get gas parameters with proper fee estimation for EIP-1559 transactions
- * Adds a buffer to ensure maxFeePerGas is higher than baseFee
+ * Get gas parameters. Uses legacy gasPrice for networks that don't support
+ * EIP-1559 (e.g. BNB Smart Chain Testnet), and EIP-1559 params for others.
  */
 export const getGasParams = async (provider) => {
   try {
     const feeData = await provider.getFeeData();
-    
-    // Get current block to check baseFee
     const block = await provider.getBlock("latest");
-    const baseFee = block.baseFeePerGas || ethers.BigNumber.from(0);
-    
-    // Calculate maxPriorityFeePerGas (tip to miner)
-    // Use 2 gwei as priority fee or use the feeData value
-    const maxPriorityFeePerGas = feeData.maxPriorityFeePerGas 
-      ? feeData.maxPriorityFeePerGas 
+    const baseFee = block.baseFeePerGas;
+
+    // If baseFee is null/undefined the network doesn't support EIP-1559
+    if (!baseFee) {
+      // Legacy transaction (BNB, etc.)
+      const gasPrice = feeData.gasPrice
+        ? feeData.gasPrice.mul(110).div(100) // add 10% buffer
+        : ethers.utils.parseUnits("10", "gwei");
+      return { gasPrice, type: 0 };
+    }
+
+    // EIP-1559 transaction
+    const maxPriorityFeePerGas = feeData.maxPriorityFeePerGas
+      ? feeData.maxPriorityFeePerGas
       : ethers.utils.parseUnits("2", "gwei");
-    
-    // Calculate maxFeePerGas with buffer
-    // maxFeePerGas = baseFee * 2 + maxPriorityFeePerGas (adds 100% buffer)
+
     const maxFeePerGas = baseFee.mul(2).add(maxPriorityFeePerGas);
-    
-    // Ensure we have minimum values
     const minMaxFeePerGas = ethers.utils.parseUnits("20", "gwei");
-    const finalMaxFeePerGas = maxFeePerGas.gt(minMaxFeePerGas) 
-      ? maxFeePerGas 
+    const finalMaxFeePerGas = maxFeePerGas.gt(minMaxFeePerGas)
+      ? maxFeePerGas
       : minMaxFeePerGas;
-    
+
     return {
       maxFeePerGas: finalMaxFeePerGas,
-      maxPriorityFeePerGas: maxPriorityFeePerGas,
-      type: 2, // EIP-1559 transaction type
+      maxPriorityFeePerGas,
+      type: 2,
     };
   } catch (error) {
     console.error("Error getting gas params:", error);
-    // Fallback to default values if estimation fails
+    // Safe legacy fallback
     return {
-      maxFeePerGas: ethers.utils.parseUnits("25", "gwei"),
-      maxPriorityFeePerGas: ethers.utils.parseUnits("2", "gwei"),
-      type: 2,
+      gasPrice: ethers.utils.parseUnits("10", "gwei"),
+      type: 0,
     };
   }
 };
@@ -47,9 +48,14 @@ export const getGasParams = async (provider) => {
 /**
  * Send transaction with proper gas parameters
  */
-export const sendTransactionWithGas = async (contract, methodName, args, provider) => {
+export const sendTransactionWithGas = async (
+  contract,
+  methodName,
+  args,
+  provider,
+) => {
   const gasParams = await getGasParams(provider);
-  
+
   // Estimate gas limit
   let gasLimit;
   try {
@@ -60,12 +66,12 @@ export const sendTransactionWithGas = async (contract, methodName, args, provide
     console.error("Gas estimation failed, using default:", error);
     gasLimit = ethers.BigNumber.from(500000); // Default gas limit
   }
-  
+
   // Send transaction with gas parameters
   const tx = await contract[methodName](...args, {
     ...gasParams,
     gasLimit,
   });
-  
+
   return tx;
 };

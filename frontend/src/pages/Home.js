@@ -22,10 +22,14 @@ function Home({ lotteryData, setPage, isOwner }) {
       <div className="hero-section">
         <h1 className="hero-title">The First Zero-Loss Lottery</h1>
         <p className="hero-subtitle">
-          Buy a lottery ticket with zero risk – if you don’t win, you get your
+          Buy a lottery ticket with zero risk – if you don't win, you get your
           money back, because your money is safely used to earn interest, and
           winners are paid from that!
         </p>
+        <div className="network-info">
+          <span className="network-badge">🔗 Binance Smart Chain Testnet</span>
+          <span className="token-info">💰 BEP-20 Token Required</span>
+        </div>
         {!lotteryData.drawCompleted ? (
           <button className="cta-button" onClick={() => setPage("buy")}>
             Buy Tickets Now
@@ -146,13 +150,35 @@ function Home({ lotteryData, setPage, isOwner }) {
         </div>
       </div>
 
+      <div className="token-info-section">
+        <h2>🪙 About COIN Token</h2>
+        <div className="token-details">
+          <div className="token-detail-item">
+            <h3>Token Type</h3>
+            <p>BEP-20 (Binance Smart Chain)</p>
+          </div>
+          <div className="token-detail-item">
+            <h3>Decimals</h3>
+            <p>18 (Standard)</p>
+          </div>
+          <div className="token-detail-item">
+            <h3>How to Get</h3>
+            <p>Use the built-in faucet to get 100 free test COIN tokens</p>
+          </div>
+          <div className="token-detail-item">
+            <h3>Usage</h3>
+            <p>Buy lottery tickets (1 COIN = 1 ticket)</p>
+          </div>
+        </div>
+      </div>
+
       <div className="how-it-works">
         <h2>How NoRiskPot Works</h2>
         <div className="steps-flow">
           <div className="step">
             <div className="step-number">1</div>
             <h3>Buy Tickets</h3>
-            <p>Purchase up to 10 tickets at 1 COIN each.</p>
+            <p>Purchase up to 10 tickets at 1 COIN (BEP-20 token) each.</p>
           </div>
           <div className="step-arrow">→</div>
           <div className="step">
@@ -164,7 +190,7 @@ function Home({ lotteryData, setPage, isOwner }) {
           <div className="step">
             <div className="step-number">3</div>
             <h3>Get Your Money Back</h3>
-            <p>Everyone gets their initial investment back!</p>
+            <p>Everyone gets their initial BEP-20 token investment back!</p>
           </div>
           <div className="step-arrow">→</div>
           <div className="step">

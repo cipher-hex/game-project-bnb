@@ -7,6 +7,7 @@
     "compile": "hardhat compile",
     "deploy": "hardhat run scripts/deploy.js",
     "deploy:arbitrum-sepolia": "hardhat run scripts/deploy.js --network arbitrumSepolia",
+    "deploy:bnb-testnet": "hardhat run scripts/deploy.js --network bnbTestnet",
     "deploy:fuji": "hardhat run scripts/deploy.js --network fuji",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",

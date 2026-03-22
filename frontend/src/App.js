@@ -69,12 +69,12 @@ function App() {
 
         const networkId = await web3Provider.getNetwork();
 
-        // Check if connected to Arbitrum Sepolia Testnet (chainId 421614)
-        if (networkId.chainId !== 421614) {
+        // Check if connected to BNB Smart Chain Testnet (chainId 97)
+        if (networkId.chainId !== 97) {
           setNetworkError({
             currentNetwork: networkId.name,
             currentChainId: networkId.chainId,
-            requiredChainId: 421614,
+            requiredChainId: 97,
           });
           return;
         } else {
@@ -96,7 +96,7 @@ function App() {
         const lottery = new ethers.Contract(
           lotteryAddr,
           ZeroLossLotteryABI.abi,
-          web3Signer
+          web3Signer,
         );
         setLotteryContract(lottery);
 
@@ -257,16 +257,16 @@ function App() {
       const fundsClaimedFilter = lotteryContract.filters.FundsClaimed();
 
       lotteryContract.on(ticketsPurchasedFilter, () =>
-        refreshLotteryData(lotteryContract, coinContract, account)
+        refreshLotteryData(lotteryContract, coinContract, account),
       );
       lotteryContract.on(interestAddedFilter, () =>
-        refreshLotteryData(lotteryContract, coinContract, account)
+        refreshLotteryData(lotteryContract, coinContract, account),
       );
       lotteryContract.on(drawCompletedFilter, () =>
-        refreshLotteryData(lotteryContract, coinContract, account)
+        refreshLotteryData(lotteryContract, coinContract, account),
       );
       lotteryContract.on(fundsClaimedFilter, () =>
-        refreshLotteryData(lotteryContract, coinContract, account)
+        refreshLotteryData(lotteryContract, coinContract, account),
       );
 
       return () => {
@@ -285,7 +285,7 @@ function App() {
     try {
       await window.ethereum.request({
         method: "wallet_switchEthereumChain",
-        params: [{ chainId: "0x66eee" }], // chainId for Arbitrum Sepolia Testnet (421614)
+        params: [{ chainId: "0x61" }], // chainId for BNB Smart Chain Testnet (97)
       });
     } catch (error) {
       // This error code indicates that the chain has not been added to MetaMask
@@ -304,15 +304,15 @@ function App() {
         method: "wallet_addEthereumChain",
         params: [
           {
-            chainId: "0x66eee",
-            chainName: "Arbitrum Sepolia",
+            chainId: "0x61",
+            chainName: "BNB Smart Chain Testnet",
             nativeCurrency: {
-              name: "Ether",
-              symbol: "ETH",
+              name: "BNB",
+              symbol: "tBNB",
               decimals: 18,
             },
-            rpcUrls: ["https://sepolia-rollup.arbitrum.io/rpc"],
-            blockExplorerUrls: ["https://sepolia.arbiscan.io"],
+            rpcUrls: ["https://data-seed-prebsc-1-s1.binance.org:8545/"],
+            blockExplorerUrls: ["https://testnet.bscscan.com"],
           },
         ],
       });

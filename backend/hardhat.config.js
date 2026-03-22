@@ -70,6 +70,12 @@ module.exports = {
       accounts: [PRIVATE_KEY],
       chainId: 421614,
     },
+    // add BNB Smart Chain Testnet (Chapel)
+    bnbTestnet: {
+      url: "https://data-seed-prebsc-1-s1.binance.org:8545/",
+      accounts: [PRIVATE_KEY],
+      chainId: 97,
+    },
   },
   paths: {
     artifacts: "./artifacts",
