@@ -1,21 +1,9 @@
-# No Risk Pot
-
-## 🏆 Arbitrum Open House NYC: Online Buildathon
-
-This project was submitted to the **Arbitrum Open House NYC: Online Buildathon**.
-
-- **Submission:** [View on HackQuest](https://www.hackquest.io/projects/Arbitrum-Open-House-NYC-Online-Buildathon-No-Risk-Arbitrum-Pot)
-
-## 🔗 Links
-
-- **Live Website:** [Visit the live version](https://mantle-gamefi-project.vercel.app/)
-- **Presentation:** [Watch the demo video](https://youtu.be/Z_vZWt1RLnk?si=veBGVh_LMBG_G88x)
 
 ## Project Overview
 
 No Risk Pot is a revolutionary DeFi lottery platform where users can participate in lottery draws without risking their principal investment. Here's how it works:
 
-1. Users purchase lottery tickets using COIN (a stablecoin).
+1. Users purchase lottery tickets using COIN (a BEP-20 token on Binance Smart Chain).
 2. The platform admin collects all ticket purchases and invests the pooled funds in liquidity pools or yield farming strategies to generate interest.
 3. When a lottery draw occurs, winners are selected and prizes are distributed from the interest earned, not from the principal amount.
 4. **Key differentiator:** All users receive their initial investment back, regardless of whether they win or lose the lottery.
@@ -27,6 +15,23 @@ No Risk Pot is a revolutionary DeFi lottery platform where users can participate
 - Platform Fee: 20% of the total interest earned goes to the platform owner
 
 This creates a no-loss lottery system where participants can enjoy the excitement of potentially winning while preserving their capital.
+
+## 🪙 Token Information
+
+### COIN Token (BEP-20)
+
+- **Token Standard**: BEP-20 (Binance Smart Chain)
+- **Network**: BNB Smart Chain Testnet (Chain ID: 97)
+- **Decimals**: 18
+- **Total Supply**: 10,000 COIN (initially minted to deployer)
+- **Faucet**: Built-in faucet provides 100 free COIN to new users (zero balance only)
+
+### Key Features
+
+- **Zero-loss mechanism**: Users can always claim their initial investment back
+- **Interest-based prizes**: Winners receive prizes from generated interest, not principal
+- **Built-in faucet**: Easy access to test tokens for new users
+- **BEP-20 compatibility**: Standard token interface on Binance Smart Chain
 
 ## 🖼️ Project Screenshots
 
@@ -99,11 +104,13 @@ frontend/
 **Prerequisites:** Node.js 18 LTS, npm/pnpm, MetaMask (or compatible EVM wallet)
 
 1. Navigate to frontend and install dependencies:
+
    ```bash
    cd frontend && npm install
    ```
 
 2. Start the development server:
+
    ```bash
    npm start
    ```
@@ -113,24 +120,41 @@ frontend/
 ### Backend (Deploy Contracts)
 
 1. Create `.env` in backend with your `PRIVATE_KEY`
-2. Deploy to Arbitrum Sepolia:
+2. Deploy to BNB Smart Chain Testnet:
+
    ```bash
-   cd backend && npm run deploy:arbitrum-sepolia
+   cd backend && npm run deploy:bnb-testnet
+   ```
+
+3. Alternative networks available:
+   ```bash
+   npm run deploy:arbitrum-sepolia  # Arbitrum Sepolia Testnet
+   npm run deploy:sepolia          # Ethereum Sepolia Testnet
+   npm run deploy:fuji             # Avalanche Fuji Testnet
    ```
 
 ### Network
 
-- The dApp targets the **Arbitrum Sepolia Testnet**. If you are on another network, the app will prompt you to switch or add the network automatically.
-- You may need some test COIN on Arbitrum Sepolia Testnet to perform transactions.
+- The dApp targets the **BNB Smart Chain Testnet** (chainId: 97). If you are on another network, the app will prompt you to switch or add the network automatically.
+- The COIN token is a **BEP-20 token** on Binance Smart Chain.
+- Use the built-in faucet to get 100 free test COIN tokens for testing.
+- You may need some test BNB for gas fees on BNB Smart Chain Testnet.
 
-## 📜 Deployed Contracts (Arbitrum Sepolia Testnet)
+## 📜 Deployed Contracts (BNB Smart Chain Testnet)
 
-Contracts are already deployed. You can verify them on [Arbitrum Sepolia Explorer](https://sepolia.arbiscan.io):
+Contracts are already deployed. You can verify them on [BNB Testnet Explorer](https://testnet.bscscan.com):
+
+- **Coin (BEP-20)**: `0xd4DA259c0d1aae023B5F19254697f7C307af5aE5`
+- **ZeroLossLottery**: `0xD07E0C3658F4517876EEb19e21E77051f1D3f9aD`
+
+> Note: The frontend reads addresses from `frontend/src/artifacts/addresses.json`.
+
+### Previous Deployments
+
+**Arbitrum Sepolia Testnet** (legacy):
 
 - Coin: `0xD07E0C3658F4517876EEb19e21E77051f1D3f9aD`
 - ZeroLossLottery: `0x358Dc0acD69CD4CC89cddeD2D1cc9430d13aDc96`
-
-> Note: The frontend reads addresses from `frontend/src/artifacts/addresses.json`.
 
 ## Security Considerations
 
